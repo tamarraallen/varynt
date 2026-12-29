@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-139.27 -104.00 278.55 208.00" role="img" aria-label="Xenfinity">
+<style>
+.s{fill:none;stroke-width:40;stroke-dasharray:0 24.00 337.03 24.00;animation:xf 6s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes xf{0%,8%{stroke-dasharray:0 114.26 156.50 114.26}30%,42%{stroke-dasharray:0 24.00 337.03 24.00}58%,74%{stroke-dasharray:0 0.00 385.03 0.00}96%,100%{stroke-dasharray:0 114.26 156.50 114.26}}
+@media(prefers-reduced-motion:reduce){.s{animation:none}}
+</style>
+<linearGradient id="xg" gradientUnits="userSpaceOnUse" x1="-1" x2="1" y1="0" y2="0"><stop offset=".5" stop-color="#4A6BFF"/><stop offset=".5" stop-color="#A05CFF"/></linearGradient>
+<mask id="xk" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><path fill="#fff" d="M-200-200h400v400h-400z"/><path stroke="#000" stroke-width="56" d="M-44.48 56.93L44.48 -56.93"/></mask>
+<g mask="url(#xk)"><path class="s" stroke="url(#xg)" d="M-105.27 0V-36.00A34 34 0 0 1 -44.48 -56.93L44.48 56.93A34 34 0 0 0 105.27 36.00V0"/></g>
+<path class="s" stroke="#2BE0E4" d="M-105.27 0V36.00A34 34 0 0 0 -44.48 56.93L44.48 -56.93A34 34 0 0 1 105.27 -36.00V0"/>
+</svg>
