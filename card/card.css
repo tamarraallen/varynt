@@ -82,7 +82,7 @@ button, a { font: inherit; color: inherit; }
 .room .brand, .room .who, .room .actions, .room .links { display: none; }
 .room .card { padding: 0; max-width: none; }
 .room .stage {
-  position: fixed; left: 50%; top: 42%; margin: 0; width: min(92vw, 54dvh / 1.12, 30rem); z-index: 2; cursor: grab; touch-action: none;
+  position: fixed; left: 50%; top: 42%; margin: 0; width: min(92vw, 56dvh / 1.12, 32rem); z-index: 2; cursor: grab; touch-action: none;
   transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
 }
 .room .hello { display: none; }
