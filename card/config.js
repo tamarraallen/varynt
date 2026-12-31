@@ -23,7 +23,7 @@ window.CARD = {
     // its black-and-white cut-out mask on the bottom half. "" = use the picture.
     idleVideo: '',
     greetingVideo: '', // plays with its own sound in place of audio/greeting.mp3
-    fullBody: false,   // true = feet stand on the disc, false = floats above it
+    fullBody: true,    // true = feet stand on the disc, false = floats above it
   },
 
   greeting: {

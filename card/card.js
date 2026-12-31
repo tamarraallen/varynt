@@ -21,6 +21,8 @@
     $('links').append(a);
   }
 
+  if (C.hologram.fullBody) document.body.classList.add('full');
+
   /* ---------- talking ---------- */
   const player = new Audio();
   player.preload = 'auto';
@@ -147,7 +149,8 @@ void main(){
   c.r=pic(u+vec2(split,0.)).r; c.b=pic(u-vec2(split,0.)).b;
   float lum=dot(c.rgb,vec3(.3,.59,.11));
   vec3 lit=mix(BLUE*.35,AQUA*1.15,smoothstep(.05,.75,lum))+vec3(.75,.95,1.)*pow(lum,2.2)*.75;
-  vec3 body=mix(c.rgb*1.12,lit,.36);
+  vec3 src=pow(c.rgb,vec3(.78))*(1.12-.26*smoothstep(.6,.95,lum));   // brighter face, calmer whites
+  vec3 body=mix(src,lit,mix(.36,.30,full))+mix(BLUE,AQUA,.3)*(1.-smoothstep(.0,.35,lum))*.20;
 
   // scan lines, sized to the screen so they never shimmer
   float lines=.86+.14*sin(gl_FragCoord.y*6.2832/max(3.,px.y/190.));

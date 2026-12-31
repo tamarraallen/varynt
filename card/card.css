@@ -115,3 +115,6 @@ button, a { font: inherit; color: inherit; }
   body:not(.room) .links { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* full-body figure: the button sits under the disc, clear of the shoes */
+.full:not(.room) .stage { --h: clamp(19rem, 52dvh, 30rem); margin-bottom: 1.9rem; }
+.full .hello { bottom: -1.55rem; }
