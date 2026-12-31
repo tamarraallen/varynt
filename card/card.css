@@ -1,0 +1,117 @@
+@font-face {
+  font-family: Lexend; src: url(lexend.woff2) format('woff2');
+  font-weight: 100 900; font-display: swap;
+}
+:root {
+  --navy: #0B1150; --deep: #070B38; --line: #2C3690; --raise: #141C6B;
+  --blue: #4A6BFF; --violet: #A05CFF; --aqua: #2BE0E4; --soft: #B9C2F2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--navy); }
+body {
+  font: 400 1rem/1.5 Lexend, system-ui, sans-serif; color: #fff;
+  min-height: 100dvh; -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+}
+button, a { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+.card {
+  max-width: 30rem; margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+.brand { display: flex; justify-content: center; }
+.brand img { display: block; height: auto; }
+
+.stage { --h: clamp(17rem, 48dvh, 27rem); position: relative; width: min(100%, var(--h) / 1.12); aspect-ratio: 1 / 1.12; margin: .25rem auto 0; }
+.stage canvas, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hello {
+  position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem 0 .85rem;
+  background: var(--deep); border: 1px solid var(--aqua); border-radius: 22px;
+  font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.hello svg { width: 22px; height: 22px; fill: var(--aqua); }
+.i-stop, .talking .i-play { display: none; }
+.talking .i-stop { display: inline; }
+
+/* name and spoken words share one space, so nothing jumps when talking starts */
+.words { display: grid; min-height: 6.4rem; align-items: center; margin: .5rem 0 .9rem; text-align: center; }
+.words > * { grid-area: 1 / 1; transition: opacity .25s; }
+.who h1 { font-size: 1.7rem; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.who p { color: var(--soft); margin-top: .3rem; }
+.caption { opacity: 0; font-size: 1.06rem; line-height: 1.45; text-wrap: pretty; color: #8E9AE0; }
+.caption .said { color: #fff; }
+.talking .who { opacity: 0; }
+.talking .caption { opacity: 1; }
+
+.asks { display: grid; gap: .5rem; }
+.ask {
+  display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 1rem;
+  background: var(--raise); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left;
+}
+.ask::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); flex: none; margin-left: .75rem; }
+.ask[aria-pressed=true] { border-color: var(--aqua); }
+.ask[aria-pressed=true]::after { background: var(--aqua); box-shadow: 0 0 0 5px rgb(43 224 228 / .25); }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1.1rem; }
+.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 .75rem;
+  border: 1px solid var(--blue); border-radius: 12px; background: none; text-decoration: none; font-weight: 500; cursor: pointer;
+}
+.btn.primary { background: var(--aqua); border-color: var(--aqua); color: var(--deep); font-weight: 600; }
+.btn.wide { grid-column: 1 / -1; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: .75rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-underline-offset: 4px; text-decoration-color: var(--line); }
+@media (hover: hover) {
+  .ask:hover { background: #1B2580; }
+  .btn:not(.primary):hover { background: var(--raise); }
+  .btn.primary:hover { background: #6BECEF; border-color: #6BECEF; }
+  .links a:hover { color: #fff; text-decoration-color: currentColor; }
+}
+.hint {
+  position: fixed; left: 50%; top: max(1rem, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 6;
+  width: max-content; max-width: calc(100vw - 2rem); padding: .7rem 1rem; border-radius: 12px;
+  background: #fff; color: var(--navy); font-size: .95rem;
+}
+
+/* room mode: camera behind, hologram free to drag and resize */
+#camera { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.room { overflow: hidden; touch-action: none; }
+.room .brand, .room .who, .room .actions, .room .links { display: none; }
+.room .card { padding: 0; max-width: none; }
+.room .stage {
+  position: fixed; left: 50%; top: 42%; margin: 0; width: min(92vw, 54dvh / 1.12, 30rem); z-index: 2; cursor: grab; touch-action: none;
+  transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
+}
+.room .hello { display: none; }
+.room .hint { top: calc(max(1rem, env(safe-area-inset-top)) + 56px); }
+.room .panel {
+  position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
+  max-width: 34rem; margin: 0 auto;
+}
+.room .words { min-height: 0; margin: 0 0 .6rem; }
+.room .caption { display: none; padding: .7rem 1rem; border-radius: 12px; background: rgb(7 11 56 / .88); }
+.room.talking .caption { display: block; }
+.room .asks { display: flex; flex-wrap: wrap; justify-content: center; }
+.room .ask { min-height: 44px; background: rgb(11 17 80 / .92); font-size: .93rem; padding: 0 .85rem; }
+.room .ask::after { display: none; }
+.leave {
+  position: fixed; z-index: 5; right: 1rem; top: max(1rem, env(safe-area-inset-top)); min-height: 44px; padding: 0 1rem;
+  border: 0; border-radius: 22px; background: #fff; color: var(--navy); font-weight: 600; cursor: pointer;
+}
+
+@media (min-width: 56rem) {
+  body:not(.room) .card {
+    max-width: 68rem; min-height: 100dvh; padding: 2rem 2.5rem;
+    display: grid; grid-template: auto 1fr / minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 3.5rem; align-items: center;
+  }
+  body:not(.room) .brand { grid-column: 1 / -1; justify-content: flex-start; }
+  body:not(.room) .stage { --h: min(78dvh, 42rem); }
+  body:not(.room) .words { text-align: left; min-height: 7.5rem; }
+  body:not(.room) .who h1 { font-size: 2.5rem; }
+  body:not(.room) .caption { font-size: 1.2rem; }
+  body:not(.room) .links { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

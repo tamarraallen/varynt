@@ -1,0 +1,5 @@
+/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+/*
+  Permissions-Policy: camera=(self)
+  X-Content-Type-Options: nosniff
