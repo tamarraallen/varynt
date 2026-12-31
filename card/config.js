@@ -1,4 +1,4 @@
-// Everything you might want to change on the card is in this file.
+// The Xenfinity side of the card. Everything you might want to change is in this file.
 // Leave a link as "" to hide it. After changing name, phone, email or links,
 // run:  node card/make-contact.mjs   (it rewrites contact.vcf for "Save contact")
 window.CARD = {
@@ -16,6 +16,9 @@ window.CARD = {
   booking: 'https://api.leadconnectorhq.com/widget/bookings/xenfinity-call',
   website: 'https://xenfinityai.com',
   linkedin: 'https://www.linkedin.com/in/tamarraallen',
+
+  // the other side of the card
+  flip: { label: 'Flip to AI Twinfluencer', href: 'influencer/index.html' },
 
   hologram: {
     image: 'img/hologram.webp', // cut-out picture with a clear background

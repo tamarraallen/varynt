@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="pink">
+<head>
+<meta charset="utf-8">
+<title>Dr. Tamarra R. Allen, AI Twinfluencer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Meet Dr. Tamarra R. Allen, creator of the AI Twinfluencer. Tap a question to hear the answer, save the contact, or join the community.">
+<meta name="claude:search" content="Interactive hologram business card for Dr. Tamarra R. Allen, creator of the AI Twinfluencer">
+<meta name="theme-color" content="#2A0A4A">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preload" href="../lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../card.css">
+</head>
+<body>
+<video id="camera" playsinline muted hidden></video>
+
+<main class="card">
+  <header class="brand"><span class="wordmark">AI Twinfluencer<sup>™</sup></span></header>
+
+  <div class="stage" id="stage">
+    <canvas id="holo" aria-hidden="true"></canvas>
+    <img id="still" alt="" hidden>
+    <button class="hello" id="hello" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg>
+      <span id="helloText">Say hello</span>
+    </button>
+  </div>
+
+  <div class="panel">
+    <div class="words">
+      <div class="who" id="who">
+        <h1 id="name"></h1>
+        <p id="role"></p>
+      </div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+    </div>
+
+    <div class="asks" id="asks" role="group" aria-label="Ask a question"></div>
+
+    <div class="actions">
+      <a class="btn primary" id="save" href="contact.vcf" download="Dr-Tamarra-Allen.vcf">Save contact</a>
+      <button class="btn" id="room" type="button">Put me in a room</button>
+      <a class="btn wide" id="book" target="_blank" rel="noopener">Join the community</a>
+    </div>
+
+    <nav class="links" id="links" aria-label="Contact links"></nav>
+  </div>
+</main>
+
+<button class="leave" id="leave" type="button" hidden>Leave room</button>
+<p class="hint" id="hint" role="status" hidden></p>
+
+<script src="config.js"></script>
+<script src="voice.js"></script>
+<script src="../card.js"></script>
+</body>
+</html>

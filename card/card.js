@@ -5,13 +5,15 @@
 
   /* ---------- details ---------- */
   $('name').textContent = C.name;
-  $('role').textContent = `${C.role}, ${C.city}`;
-  if (C.booking) $('book').href = C.booking;
+  $('role').textContent = [C.role, C.city].filter(Boolean).join(', ');
+  const main = C.booking || C.community;
+  if (main) $('book').href = main;
   else { $('book').hidden = true; $('save').style.gridColumn = '1 / -1'; }
   for (const [label, href] of [
     ['Call', C.phone && `tel:${C.phone}`],
     ['Email', C.email && `mailto:${C.email}`],
     ['Website', C.website],
+    ['Instagram', C.instagram],
     ['LinkedIn', C.linkedin],
   ]) {
     if (!href) continue;
@@ -19,6 +21,12 @@
     a.textContent = label; a.href = href;
     if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
     $('links').append(a);
+  }
+
+  if (C.flip) {
+    const a = document.createElement('a');
+    a.className = 'flip'; a.textContent = C.flip.label; a.href = C.flip.href;
+    $('links').after(a);
   }
 
   if (C.hologram.fullBody) document.body.classList.add('full');
@@ -86,11 +94,16 @@
   const holo = { greetingClip: null };
   const canvas = $('holo');
   const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  // the glow uses the page's own colours, so each side of the card has its own light
+  const glsl = (name) => {
+    const n = parseInt(getComputedStyle(document.documentElement).getPropertyValue(name).trim().slice(1), 16);
+    return `vec3(${[n >> 16, n >> 8 & 255, n & 255].map((v) => (v / 255).toFixed(3))})`;
+  };
   const FRAG = `
 precision highp float;
 varying vec2 v;
 uniform sampler2D tex; uniform float time,voice,boot,clip,aspect,full,calm; uniform vec2 look; uniform vec2 px;
-const vec3 AQUA=vec3(.17,.88,.90), VIOLET=vec3(.63,.36,1.), BLUE=vec3(.29,.42,1.);
+const vec3 AQUA=${glsl('--aqua')}, VIOLET=${glsl('--violet')}, BLUE=${glsl('--blue')};
 const float W=1., H=1.12;                 // stage size
 float hash(float n){return fract(sin(n)*43758.5453);}
 vec4 pic(vec2 u){
@@ -148,7 +161,7 @@ void main(){
   float split=.0016+slip*.006;
   c.r=pic(u+vec2(split,0.)).r; c.b=pic(u-vec2(split,0.)).b;
   float lum=dot(c.rgb,vec3(.3,.59,.11));
-  vec3 lit=mix(BLUE*.35,AQUA*1.15,smoothstep(.05,.75,lum))+vec3(.75,.95,1.)*pow(lum,2.2)*.75;
+  vec3 lit=mix(BLUE*.35,AQUA*1.15,smoothstep(.05,.75,lum))+mix(vec3(1.),AQUA,.25)*pow(lum,2.2)*.75;
   vec3 src=pow(c.rgb,vec3(.78))*(1.12-.26*smoothstep(.6,.95,lum));   // brighter face, calmer whites
   vec3 body=mix(src,lit,mix(.36,.30,full))+mix(BLUE,AQUA,.3)*(1.-smoothstep(.0,.35,lum))*.20;
 
